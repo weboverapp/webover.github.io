@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebOver — Download</title>
+<meta name="description" content="Download WebOver, a free stream overlay and widgets app for Windows.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Download</h1>
+    <nav><a href="./">Home</a><a href="download.html">Download</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></nav>
+  </header>
+
+  <div class="card download">
+    <p class="lead">WebOver for Windows 10/11 (64-bit), portable — no installer.</p>
+    <a class="button" id="download" href="https://github.com/weboverapp/weboverapp.github.io/releases/latest/download/WebOver.zip">Download WebOver</a>
+    <p class="meta" id="release-info">Latest version from GitHub Releases.</p>
+    <p class="meta"><a href="https://github.com/weboverapp/weboverapp.github.io/releases">All versions and release notes</a></p>
+  </div>
+
+  <h2>Requirements</h2>
+  <ul>
+    <li>Windows 10 or 11, 64-bit.</li>
+    <li><a href="https://dotnet.microsoft.com/download/dotnet/8.0">.NET 8 Desktop Runtime</a> (x64).</li>
+    <li><a href="https://developer.microsoft.com/microsoft-edge/webview2/">Microsoft Edge WebView2 Runtime</a> — already built into Windows 11.</li>
+  </ul>
+
+  <h2>Install</h2>
+  <ol>
+    <li>Unpack <code>WebOver.zip</code> into any folder you can write to, for example <code>D:\Stream\WebOver</code>.</li>
+    <li>Run <code>WebOver.exe</code>.</li>
+  </ol>
+  <p>Settings, sign-ins and browser data are kept in the <code>data</code> folder next to the program. To move WebOver to another computer, copy the whole folder.</p>
+
+  <h2>Updates</h2>
+  <p>At startup WebOver checks for a new version. When one is out, it offers to update: WebOver closes, downloads the new version,
+    replaces its files and starts again. Your <code>data</code> folder is never touched, and files you changed in <code>Content</code> are kept.
+    The check can be turned off, or run by hand, in Settings → General → Updates.</p>
+
+  <footer>WebOver by <a href="https://github.com/chirick86">chirick86</a>. WebOver is an independent project and is not affiliated with Google, YouTube, Twitch or other services it integrates with.</footer>
+</main>
+<script>
+// Show the latest version, its date and size. If the GitHub API is unavailable, the static link still works.
+(async () => {
+  try {
+    const response = await fetch("https://api.github.com/repos/weboverapp/weboverapp.github.io/releases/latest");
+    if (!response.ok) return;
+    const release = await response.json();
+    const asset = (release.assets || []).find(a => a.name === "WebOver.zip");
+    const parts = [release.tag_name];
+    if (release.published_at) parts.push(new Date(release.published_at).toLocaleDateString());
+    if (asset) parts.push((asset.size / 1048576).toFixed(1) + " MB");
+    document.getElementById("release-info").textContent = "Latest version: " + parts.join(" · ");
+    document.getElementById("download").textContent = "Download WebOver " + release.tag_name;
+  } catch (e) { /* keep the static text */ }
+})();
+</script>
+</body>
+</html>
